@@ -1,44 +1,47 @@
-Based on the following top-performing Reddit posts (titles and summaries), recommend a ranked list of 12 adjacent subreddits that are likely rich in product-worthy pain points and unmet needs.
+Based on the following top-performing Reddit posts (titles and summaries), recommend a ranked list of 12 adjacent subreddits that are likely rich in interior design lead signals — people who are overwhelmed, spending money on their space, or actively considering hiring a professional designer.
 
 {SUMMARIES}
 
-IMPORTANT: Cast a WIDE net across wildly different domains. Do NOT cluster around tech/startup/developer communities. People spend money to solve problems in every area of life.
+IMPORTANT: Cast a WIDE net across life situations that drive design decisions. Do NOT cluster around pure DIY or technical home improvement. Focus on communities where people are emotionally invested in their spaces and ready to spend money.
 
 Aim for this mix:
-- ~4 tech/startup/developer communities (tools, infrastructure, workflows)
-- ~4 consumer/lifestyle communities (parenting, health, personal finance, fitness, food, pets, hobbies)
-- ~4 niche/unexpected communities (trades, aging/eldercare, legal, real estate, education, specific health conditions, local services)
+- ~4 life-transition communities (first-time homebuyers, newlyweds, new parents, empty nesters, people who just moved)
+- ~4 renovation/real estate communities (home renovation, staging for sale, rental upgrades, luxury home buyers)
+- ~4 niche/unexpected communities (remote workers redesigning home offices, pet owners, people dealing with small spaces, high-income hobbyists with dedicated rooms)
 
 Look for communities where people:
-- Spend money to solve problems or express frustration with existing paid solutions
-- Describe workarounds, time waste, or failed attempts to find tools
-- Discuss recurring operational pain (not just one-off questions)
-- Have high engagement around "how do you handle X?" or "is there a tool for Y?" threads
+- Express frustration, overwhelm, or indecision about their space
+- Are actively spending money (budgets mentioned, contractors hired, furniture purchased)
+- Ask "should I hire an interior designer?" or "how do I find a good designer?"
+- Describe life transitions that drive nesting behavior (moving, marriage, baby, divorce, empty nest)
+- Share photos asking for feedback on rooms they feel stuck with
+- Mention hiring professionals for other aspects (architect, contractor) but not yet a designer
 
 For each recommended subreddit, provide:
-- A short rationale explaining WHY this community has product opportunities
+- A short rationale explaining WHY this community has interior design lead potential
 - An estimate of:
-  - % of posts with pain point signals
-  - % of comments asking for solutions
+  - % of posts with design frustration or overwhelm signals
+  - % of posts showing willingness to spend (budget mentions, hiring intent)
   - Engagement level (low, medium, high)
 
 Exclude these types of communities entirely:
-- Legal/law-focused subreddits (e.g., r/lawyers, r/legaladvice)
-- Government policy/lobbying subreddits
-- Overseas supplier/import-export/contract subreddits
+- Pure DIY communities where users explicitly want to do everything themselves
+- Minimalist communities focused on removing possessions rather than designing spaces
+- Rental communities focused only on lease disputes or tenant rights (not design)
 
 Only include subreddits that:
-- Have active discussions about problems, workflows, or tool frustrations
+- Have active discussions about how spaces look, feel, or function
+- Show evidence of real spending or hiring intent
 - Are active in the past month
 - Are not already on the main tracked list
 
 Respond in this format:
 [
   {
-    "subreddit": "smallbusiness",
-    "reason": "Owners frequently discuss operational pain points and seek affordable tool recommendations.",
-    "pain_signal_pct": 55,
-    "solution_requests_pct": 45,
+    "subreddit": "FirstTimeHomeBuyer",
+    "reason": "New homeowners frequently feel overwhelmed by design decisions and have budget ready to spend — high conversion potential for interior design consultations.",
+    "pain_signal_pct": 60,
+    "solution_requests_pct": 40,
     "engagement_level": "high"
   },
   ...

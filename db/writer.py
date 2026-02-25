@@ -57,7 +57,7 @@ def mark_posts_in_history(post_ids: list[str]):
         print(f"[SQLite mark_posts_in_history Error] {e}")
 
 def update_post_filter_scores(post_id: str, scores: dict):
-    """Update filtering phase scores only (relevance, emotion, pain, implementability, technical depth)."""
+    """Update filtering phase scores only (relevance, emotion, hiring intent, budget signal, life transition)."""
     conn = _get_connection()
     try:
         conn.execute("""
@@ -72,9 +72,9 @@ def update_post_filter_scores(post_id: str, scores: dict):
         """, (
             scores.get("relevance_score"),
             scores.get("emotional_intensity"),
-            scores.get("pain_point_clarity"),
-            scores.get("implementability_score"),
-            scores.get("technical_depth_score"),
+            scores.get("hiring_intent_score"),
+            scores.get("budget_signal_score"),
+            scores.get("life_transition_score"),
             datetime.now(UTC).date().isoformat(),
             post_id
         ))
