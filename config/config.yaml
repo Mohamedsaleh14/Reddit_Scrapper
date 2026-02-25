@@ -3,62 +3,61 @@
 # Target communities
 subreddits:
   primary:
-    - devops
-    - selfhosted
-    - webdev
-    - startups
-    - personalfinance
-    - Parenting
-    - smallbusiness
-    - Fitness
-    - saas
-    - entrepreneurship
-    - sports
-    - technology
-    - security
-    - pregnant
-    - Beauty
+    - interiordesign
+    - malelivingspace
+    - femalelivingspace
+    - homedecorating
+    - DIY
+    - RoomPorn
+    - HomeImprovement
+    - FirstTimeHomeBuyer
+    - renovation
+    - ApartmentTherapy
+    - hgtv
+    - realestate
+    - moving
+    - Homeowners
+    - DesignMyRoom
   exploratory_limit: 12             # Max exploratory subreddits at a time
   exploratory_refresh_days: 7       # How often to refresh improvised list
-  exploratory_percentage: 90        # % of posts from exploratory communities
-  primary_percentage: 10            # % of posts from configured communities
+  exploratory_percentage: 70        # % of posts from exploratory communities
+  primary_percentage: 30            # % of posts from configured communities
 
 # Reddit scraping settings
 scraper:
-  min_post_age_days: 5              # Post must be at least 5 days old
-  max_post_age_days: 7              # Ignore posts older than 3 months
-  max_items_per_day: 10           # Total posts/comments scraped per run
+  min_post_age_days: 2              # Post must be at least 5 days old
+  max_post_age_days: 30              # Ignore posts older than 3 months
+  max_items_per_day: 50           # Total posts/comments scraped per run
   include_comments: true
   rate_limit_per_minute: 60         # Reddit API rate limit
 
 # AI provider settings
 ai:
   provider: openai               # "openai" or "anthropic"
-  openai:
-    model_filter: gpt-5-mini        # For pre-filtering stage
-    model_deep: gpt-5.1             # For insight extraction
-    enqueued_token_limits:           # Max enqueued tokens per model (OpenAI tier limits)
-      gpt-5.1: 900_000
-    default_enqueued_token_limit: 5_000_000
+  # openai:
+  #   model_filter: gpt-5-mini        # For pre-filtering stage
+  #   model_deep: gpt-5.1             # For insight extraction
+  #   enqueued_token_limits:           # Max enqueued tokens per model (OpenAI tier limits)
+  #     gpt-5.1: 900_000
+  #   default_enqueued_token_limit: 5_000_000
   anthropic:
     model_filter: claude-haiku-4-5-20251001
-    model_deep: claude-sonnet-4-5-20250929
+    model_deep: claude-sonnet-4-6
     default_enqueued_token_limit: 10_000_000
   use_batch_api: true
-  monthly_budget_usd: 100           # Cost cap for safety
+  monthly_budget_usd: 20           # Cost cap for safety
   max_tokens_per_post: 1000         # Estimate for budgeting
   cache_input: true                 # Reuse prompt if post is nearly identical
 
 # Scoring weights (used in filtering and final ranking)
 scoring:
-  relevance_weight: 0.25
-  emotion_weight: 0.1
-  pain_point_weight: 0.2
-  implementability_weight: 0.15
-  technical_depth_weight: 0.2       # Penalize vibe-codeable ideas, reward real engineering
-  recent_activity_weight: 0.1       # Prioritize active threads
-  min_technical_depth: 4            # Hard filter: reject posts below this technical depth score
-  output_top_n: 10                  # Number of final posts to recommend
+  relevance_weight: 0.30            # Design frustration / overwhelm signal
+  emotion_weight: 0.20              # Emotional investment in space
+  hiring_intent_weight: 0.25        # Likelihood of hiring a designer
+  budget_signal_weight: 0.15        # Spending capacity evidence
+  life_transition_weight: 0.10      # Life event driving urgency
+  min_hiring_intent: 1              # Hard filter: reject posts scoring 0 (explicitly DIY)
+  output_top_n: 10                  # Number of final leads to surface
 
 # Database settings
 database:

@@ -27,7 +27,7 @@ def build_insight_prompt(post: dict) -> List[Dict[str, str]]:
     return [
         {
             "role": "system",
-            "content": "You are a product strategist evaluating Reddit posts for viable product opportunities."
+            "content": "You are a senior interior design business consultant identifying and profiling potential leads — people on Reddit who show signs of needing or wanting to hire a professional interior designer."
         },
         {
             "role": "user",

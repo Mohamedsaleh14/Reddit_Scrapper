@@ -420,21 +420,21 @@ def get_high_potential_ids_from_filter_results(result_paths=None, score_threshol
                     processed += 1
                     post_id, content = extract_content_from_result(result)
                     scores = json.loads(content)
-                    technical_depth = scores.get("technical_depth_score", 5)
-                    min_depth = weights.get("min_technical_depth", 4)
+                    hiring_intent = scores.get("hiring_intent_score", 5)
+                    min_hiring_intent = weights.get("min_hiring_intent", 1)
 
                     weighted_score = (
-                        scores["relevance_score"] * weights["relevance_weight"] +
-                        scores["emotional_intensity"] * weights["emotion_weight"] +
-                        scores["pain_point_clarity"] * weights["pain_point_weight"] +
-                        scores.get("implementability_score", 5) * weights.get("implementability_weight", 0) +
-                        technical_depth * weights.get("technical_depth_weight", 0.2)
+                        scores.get("relevance_score", 0) * weights["relevance_weight"] +
+                        scores.get("emotional_intensity", 0) * weights["emotion_weight"] +
+                        hiring_intent * weights.get("hiring_intent_weight", 0.25) +
+                        scores.get("budget_signal_score", 0) * weights.get("budget_signal_weight", 0.15) +
+                        scores.get("life_transition_score", 0) * weights.get("life_transition_weight", 0.10)
                     )
                     update_post_filter_scores(post_id, scores)
                     all_processed_ids.add(post_id)
-                    # Hard filter: reject vibe-codeable ideas with low technical depth
-                    if technical_depth < min_depth:
-                        log.debug(f"Rejected post {post_id}: technical_depth_score {technical_depth} < {min_depth}")
+                    # Hard filter: exclude explicitly DIY leads (hiring_intent_score = 0)
+                    if hiring_intent < min_hiring_intent:
+                        log.debug(f"Rejected post {post_id}: hiring_intent_score {hiring_intent} < {min_hiring_intent} (explicitly DIY)")
                         continue
                     if weighted_score >= score_threshold:
                         high_candidates[post_id] = weighted_score
